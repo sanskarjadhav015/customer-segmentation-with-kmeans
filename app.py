@@ -108,10 +108,12 @@ if st.button("🔍 Predict Customer Segment", use_container_width=True):
     plt.title("Current Customer Position")
     plt.grid(True)
     st.pyplot(plt)
-
-# ---------------- FOOTER ----------------
 st.markdown("<br><br>", unsafe_allow_html=True)
 st.markdown(
-    "<p style='text-align:center;color:gray;'>sanskarjadhav</p>",
+    "<p style='text-align:center;color:gray;font-size:14px;'>"
+    "Built by <b>Sanskar Jadhav</b> | "
+    "<a href='https://github.com/sanskarjadhav015' target='_blank'>GitHub</a> | "
+    "<a href='https://www.linkedin.com/in/jadhav-sanskar-kishor-722a52258?utm_source=share_via&utm_content=profile&utm_medium=member_android' target='_blank'>LinkedIn</a>"
+    "</p>",
     unsafe_allow_html=True
 )
