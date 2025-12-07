@@ -117,3 +117,7 @@ st.markdown(
     "</p>",
     unsafe_allow_html=True
 )
+
+## .venv\Scripts\activate
+## pip install matplotlib
+## python app.py
