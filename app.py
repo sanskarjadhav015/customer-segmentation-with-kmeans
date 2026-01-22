@@ -2,39 +2,76 @@ import streamlit as st
 import numpy as np
 import pickle
 import matplotlib.pyplot as plt
+ #imported libraries
 
-# Load trained model
-kmeans = pickle.load(open("kmeans.pkl", "rb"))
-
-# Cluster labels
-cluster_labels = {
-    0: "Low Income – Low Spending",
-    1: "High Income – High Spending",
-    2: "Young Low Income – High Spending"
-}
-
-# ---------------- PAGE CONFIG ----------------
 st.set_page_config(
     page_title="Customer Segmentation",
     page_icon="📊",
     layout="centered",
     initial_sidebar_state="auto"
 )
-
-# ---------------- DARK MODE ----------------
-st.markdown("""
-<style>
-body {
-    background-color: #0e1117;
-    color: white;
-}
-</style>
-""", unsafe_allow_html=True)
-
-# ---------------- HEADER ----------------
+## css stying 
 st.markdown(
     """
-    <h1 style='text-align:center;
+    <style>
+    .stApp {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    h1, h2, h3 {
+        color: #38bdf8 !important;
+        text-align: center;
+    }
+
+    label {
+        color: #e5e7eb !important;
+        font-weight: 600;
+    }
+
+    input, select {
+        background-color: #020617 !important;
+        color: white !important;
+        border-radius: 8px !important;
+        border: 1px solid #38bdf8 !important;
+    }
+
+    .stButton > button {
+        background: linear-gradient(90deg, #2563eb, #38bdf8) !important;
+        color: white !important;
+        border-radius: 12px !important;
+        padding: 10px 24px !important;
+        font-size: 16px !important;
+        border: none !important;
+        font-weight: bold !important;
+        width: 100%;
+    }
+
+    .stButton > button:hover {
+        background: linear-gradient(90deg, #1d4ed8, #0ea5e9) !important;
+    }
+
+    a {
+        color: #38bdf8 !important;
+        font-weight: 600;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+ # loading the kameans model'
+kmeans = pickle.load(open("kmeans.pkl", "rb"))
+
+cluster_labels = {
+    0: "Low Income – Low Spending",
+    1: "High Income – High Spending",
+    2: "Young Low Income – High Spending"
+}
+
+# header section 
+st.markdown(
+    """
+    <h1 style='
     background:linear-gradient(90deg,#00c6ff,#0072ff);
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
@@ -51,7 +88,7 @@ st.markdown(
 
 st.markdown("---")
 
-# ---------------- INPUT SECTION ----------------
+# input section 
 st.subheader("🧾 Enter Customer Details")
 
 col1, col2 = st.columns(2)
@@ -68,9 +105,8 @@ gender_value = 1 if gender == "Male" else 0
 
 st.markdown("---")
 
-# ---------------- PREDICTION ----------------
-if st.button("🔍 Predict Customer Segment", use_container_width=True):
-
+# prediction
+if st.button("🔍 Predict Customer Segment"):
     input_data = np.array([[gender_value, age, income, score]])
     cluster = kmeans.predict(input_data)[0]
     segment = cluster_labels.get(cluster, "Unknown Segment")
@@ -84,7 +120,7 @@ if st.button("🔍 Predict Customer Segment", use_container_width=True):
     st.markdown(
         f"""
         <div style="
-            background-color:{color_map[cluster]};
+            background-color:{color_map.get(cluster, '#ffffff')};
             padding:25px;
             border-radius:18px;
             text-align:center;
@@ -98,26 +134,28 @@ if st.button("🔍 Predict Customer Segment", use_container_width=True):
         unsafe_allow_html=True
     )
 
-    # ---------------- LIVE CHART ----------------
+    # live chart
     st.subheader("📊 Live Customer Position")
 
-    plt.figure(figsize=(6,5))
-    plt.scatter(income, score, s=200, c='red', marker='X')
+    plt.figure(figsize=(6, 5))
+    plt.scatter(income, score, s=200, marker='X')
     plt.xlabel("Annual Income (k$)")
     plt.ylabel("Spending Score")
     plt.title("Current Customer Position")
     plt.grid(True)
     st.pyplot(plt)
+    plt.clf()   
+
+#  footer with social media link
+
 st.markdown("<br><br>", unsafe_allow_html=True)
 st.markdown(
     "<p style='text-align:center;color:gray;font-size:14px;'>"
     "Built by <b>Sanskar Jadhav</b> | "
-    "<a href='https://github.com/sanskarjadhav015' target='_blank'>GitHub</a> | "
-    "<a href='https://www.linkedin.com/in/jadhav-sanskar-kishor-722a52258?utm_source=share_via&utm_content=profile&utm_medium=member_android' target='_blank'>LinkedIn</a>"
+    "<a href='https://mern-portfolio-dun.vercel.app/' target='_blank'>🌐 Portfolio</a> | "
+    "<a href='https://github.com/sanskarjadhav015' target='_blank'>💻 GitHub</a> | "
+    "<a href='https://www.linkedin.com/in/jadhav-sanskar-kishor-722a52258' target='_blank'> 🔗 LinkedIn</a>"
     "</p>",
     unsafe_allow_html=True
 )
 
-## .venv\Scripts\activate
-## pip install matplotlib
-## python app.py
